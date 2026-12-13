@@ -9,17 +9,38 @@ function Reveal({ children, className = '' }) {
   const reduce = useReducedMotion();
   return <motion.div className={className} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: .16 }} transition={reduce ? { duration: 0 } : undefined}>{children}</motion.div>;
 }
+function zonedDateTimeToUtc(date, time, timeZone) {
+  const [year, month, day] = date.split('-').map(Number);
+  const [hour = 0, minute = 0] = time.split(':').map(Number);
+  const desiredAsUtc = Date.UTC(year, month - 1, day, hour, minute, 0);
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  });
+  let guess = desiredAsUtc;
+  // Resolve the configured wall-clock time in its IANA timezone instead of
+  // assuming a fixed UTC offset (which breaks in DST-observing timezones).
+  for (let i = 0; i < 3; i += 1) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+    const representedAsUtc = Date.UTC(
+      Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+      Number(parts.hour), Number(parts.minute), Number(parts.second)
+    );
+    guess += desiredAsUtc - representedAsUtc;
+  }
+  return guess;
+}
 function Countdown() {
-  const target = useMemo(() => {
-    // Build the target in the configured timezone. Asia/Kolkata is UTC+05:30.
-    return new Date(c.birthdayDate + 'T' + c.birthdayTime + ':00+05:30').getTime();
-  }, []);
+  const target = useMemo(
+    () => zonedDateTimeToUtc(c.birthdayDate, c.birthdayTime, c.timeZone || 'Asia/Kolkata'),
+    []
+  );
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(id); }, []);
   const diff = target - now;
   if (diff <= 0) return <div className="birthday-state"><span>✿</span><h3>Today is all about you, Shreya!</h3><p>Happy Birthday, my favourite person. ♡</p></div>;
   const units = [['days', Math.floor(diff / 86400000)], ['hours', Math.floor(diff / 3600000) % 24], ['minutes', Math.floor(diff / 60000) % 60], ['seconds', Math.floor(diff / 1000) % 60]];
-  return <div className="clock">{units.map(([label, value]) => <div className="clock-card" key={label}><strong key={value}>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>;
+  return <div className="clock" role="timer" aria-label="Countdown to Shreya's birthday">{units.map(([label, value]) => <div className="clock-card" key={label}><AnimatePresence mode="popLayout"><motion.strong key={value} initial={{ y: 8, opacity: .35 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: .18 }}>{String(value).padStart(2,'0')}</motion.strong></AnimatePresence><span>{label}</span></div>)}</div>;
 }
 function HeartIntro({ onOpen }) {
   const [stage, setStage] = useState(0);
