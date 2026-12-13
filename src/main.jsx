@@ -78,7 +78,7 @@ function App() {
   const [music,setMusic] = useState(false);
   const audio = useRef(null);
   const startX = useRef(null);
-  const changePhoto = (delta) => setActive(v => (v + delta + photos.length) % photos.length);
+  const changePhoto = (delta) => setActive(v => { const valid = photos.map((p,i) => p.src ? i : null).filter(i => i !== null); const position = valid.indexOf(v); return valid[(position + delta + valid.length) % valid.length]; });
   useEffect(() => {
     const key = e => { if(e.key === 'Escape') setActive(null); if(active !== null && e.key === 'ArrowRight') changePhoto(1); if(active !== null && e.key === 'ArrowLeft') changePhoto(-1); };
     window.addEventListener('keydown',key); return () => window.removeEventListener('keydown',key);

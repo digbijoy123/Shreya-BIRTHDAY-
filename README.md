@@ -1,40 +1,43 @@
-# Shreya's Birthday Scrapbook
+# A Little World Made for Shreya ♡
 
-A mobile-first React + Vite birthday website with a heart-and-arrow reveal, personal note, interactive stickers, a 10-photo album with lightbox navigation, love-note cards, an interactive gift box, and a live countdown.
+A mobile-first React + Vite romantic scrapbook with:
+- Animated ribbon-and-heart introduction with an arrow reveal.
+- Handmade paper textures, stationery details, and floating decorations.
+- Personal letter and interactive sticker surprises.
+- A horizontally swipeable 12-frame vintage film reel (10 current photos + 2 ready-to-fill slots).
+- Full-screen photo lightbox with touch-swipe and keyboard navigation.
+- Flip-to-reveal editable love-note cards.
+- Interactive gift box and editable birthday letter.
+- Live Asia/Kolkata countdown with a birthday-day celebration state.
+- Optional background music (never autoplayed) and reduced-motion support.
 
 ## Run locally
+Install Node.js 18+, then run:
 
-1. Install Node.js (18 or newer).
-2. Extract this ZIP.
-3. Open a terminal in the extracted `shreya-birthday-site` folder.
-4. Run:
+```bash
+npm install
+npm run dev
+```
 
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-5. Open the local URL printed by Vite.
-
-## Build for deployment
-
+## Production build
 ```bash
 npm run build
 ```
-
-Vite writes the production website to `dist/`.
+Vite outputs the site to `dist/`.
 
 ## Deploy to Vercel
+Import this GitHub repository. Use framework preset **Vite**, build command `npm run build`, and output directory `dist`. No environment variables are required.
 
-- Push this folder to a GitHub repository.
-- In Vercel, import that repository.
-- Framework preset: **Vite** (usually detected automatically).
-- Build command: `npm run build`
-- Output directory: `dist`
-- No environment variables are required.
+## Personalize everything
+Edit **`src/config.js`** to change:
+- Her name, birthday date/time, and timezone.
+- Opening and letter copy.
+- Love-note fronts and backs.
+- Photo paths and captions.
+- Gift reveal, birthday message, signature, secret note, and optional music path.
 
-## Personalize
+### Photos
+Replace `public/photos/photo-01.jpg` through `photo-10.jpg` to update the existing album. The final two frames are empty slots ready for future memories. Keep the paths in `src/config.js` aligned with the filenames.
 
-Edit `src/config.js` to change the name, birthday date, and messages. The date is currently set to **December 12, 2027** (the next upcoming December 12); update the year/date if needed.
-
-Replace images in `public/photos/` while keeping the names `photo-01.jpg` through `photo-10.jpg` to change the album. Photo captions are intentionally not included.
+### Optional music
+Add an audio file under `public/music/` and set `musicSrc` in `src/config.js`, for example `/music/our-song.mp3`. Audio starts only after the visitor taps the music control.
