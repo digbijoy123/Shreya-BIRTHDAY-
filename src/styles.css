@@ -183,3 +183,29 @@ footer:before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;b
 @media(prefers-reduced-motion:reduce){
   .floating-doodles span,.heart-scene:before,.heart-scene:after{animation:none!important}
 }
+
+/* Individual scrapbook leaves: each chapter sits on its own piece of stationery. */
+.sticker-section,.love-section,.gift-section{
+  border:1px solid rgba(231,197,207,.72);
+  background:
+    radial-gradient(ellipse at 0 0,rgba(255,255,255,.92),transparent 42%),
+    repeating-linear-gradient(0deg,transparent 0,transparent 42px,rgba(214,173,185,.08) 43px),
+    linear-gradient(145deg,rgba(255,253,248,.96),rgba(255,242,244,.94));
+  box-shadow:0 22px 52px rgba(117,72,88,.075),inset 0 0 0 7px rgba(255,255,255,.42);
+}
+.sticker-section{transform:rotate(-.25deg)}
+.love-section{transform:rotate(.2deg)}
+.gift-section{transform:rotate(-.15deg)}
+.sticker-section:after,.love-section:after,.gift-section:after{z-index:2}
+.gallery-section{padding-top:110px;padding-bottom:115px}
+.gallery-section .film-shell{margin-top:55px}
+.eyebrow{display:inline-block;padding:7px 12px;background:rgba(255,255,255,.64);border:1px dashed #e5bac8;border-radius:2px}
+.note-section .letter-wrap{max-width:760px;margin:auto}
+.note-section .letter-wrap:after{bottom:-7px}
+.countdown-section{padding-top:95px}
+.countdown-message{border-radius:2px}
+@media(max-width:700px){
+ .sticker-section,.love-section,.gift-section{margin-left:9px;margin-right:9px;padding-left:15px;padding-right:15px}
+ .gallery-section{padding-top:80px;padding-bottom:85px}
+ .countdown-section{padding-top:65px}
+}
