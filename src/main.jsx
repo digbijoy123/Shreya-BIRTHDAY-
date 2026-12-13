@@ -26,7 +26,7 @@ function HeartIntro({ onOpen }) {
   const [started, setStarted] = useState(false);
   const reduce = useReducedMotion();
   useEffect(() => {
-    if (!started) return;
+    if (!started || reduce) return;
     const ids = [setTimeout(() => setStage(1), 550), setTimeout(() => setStage(2), 1450), setTimeout(() => setStage(3), 2250)];
     return () => ids.forEach(clearTimeout);
   }, [started]);
